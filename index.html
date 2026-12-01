@@ -573,7 +573,7 @@ footer p{max-width:95ch;margin-bottom:8px}
     var xs=[1,2,5,10].find(function(k){return N/k<=6})||10,xt=[];
     for(var k=0;k<=N;k+=xs)xt.push(k);
     if(N-xt[xt.length-1]>=xs/2)xt.push(N);
-    xt.forEach(function(i){g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#4A5568" font-family="DM Sans,Arial">Yr '+i+'</text>';});
+    xt.forEach(function(i){g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+(i===N?'end':i===0?'start':'middle')+'" font-size="12" fill="#4A5568" font-family="DM Sans,Arial">Yr '+i+'</text>';});
     var area=path(s)+' L'+X(N)+' '+Y(0)+' L'+X(0)+' '+Y(0)+'Z';
     g+='<defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A623" stop-opacity=".35"/><stop offset="1" stop-color="#F5A623" stop-opacity="0"/></linearGradient></defs>';
     g+='<path d="'+area+'" fill="url(#cg)"/>';
