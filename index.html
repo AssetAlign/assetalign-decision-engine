@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AssetAlign: Your Financial Decision Engine</title>
+<meta name="description" content="Make the financial decisions you already make, in one place, and earn rewards that are invested so they compound over time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1F33;--navy2:#162B45;--navy3:#1E3A57;--cream:#F8F5EF;--gold:#F5A623;--gold2:#E8C56A;--copper:#C9843A;--deep:#9A5B12;--ink:#14213D;--muted:#4A5568;--soft:#BFC9D6;--line:#E3DCCF;--white:#FFFFFF;--green:#2F8F5B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.45;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.1}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;min-height:88vh;display:flex;align-items:center}
+section>.wrap{width:100%}
+.dark{background:var(--navy);color:var(--cream)}
+.darker{background:#0A1828;color:var(--cream)}
+.light{background:var(--cream)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:14px;text-transform:uppercase}
+.light .eyebrow{color:var(--deep)}
+h1{font-size:clamp(38px,7vw,74px);max-width:17ch}
+h2{font-size:clamp(30px,5vw,50px);max-width:22ch}
+.lede{font-size:clamp(18px,2.4vw,24px);line-height:1.45;margin-top:22px;max-width:48ch}
+.body{font-size:clamp(16px,2vw,20px);color:var(--muted);margin-top:16px;max-width:54ch}
+.dark .body,.darker .body{color:var(--soft)}
+.gold{color:var(--gold)}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(13,31,51,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #22385A}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--cream);white-space:nowrap}
+.logo span{color:var(--copper)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots a{width:9px;height:9px;border-radius:50%;background:#3A5273;display:block;transition:all .3s}
+.dots a.on{background:var(--gold);width:24px;border-radius:6px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0;transition:width .15s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font-size:17px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 8px 24px rgba(245,166,35,.3)}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid #3A5273}
+.light .btn-ghost{color:var(--navy);border-color:var(--line)}
+.next{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.hero{min-height:100vh;padding-top:110px;background:radial-gradient(1200px 600px at 85% 10%,#1E3A57 0%,transparent 60%),var(--navy)}
+.avail{display:inline-flex;align-items:center;gap:10px;background:var(--navy2);border:1px solid #2C4668;border-radius:999px;padding:8px 16px 8px 10px;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:28px}
+.avail i{width:22px;height:22px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;color:var(--navy);font-weight:700;font-size:13px}
+.tagline{margin-top:28px;font-size:clamp(17px,2vw,22px);font-weight:700;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1.5px solid #3A5273;border-radius:999px;padding:9px 16px;font-size:15px;color:var(--cream)}
+
+/* venn */
+.venn-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media(min-width:900px){.venn-grid{grid-template-columns:1.05fr 1fr}}
+.venn svg{width:100%;max-width:540px;height:auto;display:block;margin:0 auto}
+.venn text{font-family:'DM Sans',Arial,sans-serif;fill:var(--cream)}
+.you{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(44px,7vw,72px);color:var(--gold);line-height:1.1;margin-top:8px}
+.src{font-size:12px;color:#8FA0B5;margin-top:24px;max-width:70ch}
+
+/* decisions */
+.glabel{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--deep);margin:36px 0 14px}
+.glabel small{letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:800px){.cards{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{position:relative;text-align:left;background:var(--white);border:2px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(13,31,51,.05);transition:border-color .2s,transform .15s,background .2s;color:var(--ink);font-size:inherit}
+.card:hover{transform:translateY(-2px)}
+.card svg{width:32px;height:32px;color:var(--copper)}
+.card h3{font-size:18px;line-height:1.2}
+.card p{font-size:14px;color:var(--muted);line-height:1.35}
+.card.should{background:#FFF7E8;border-style:dashed;border-color:var(--copper)}
+.card .tick{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent;transition:all .2s}
+.card.sel{border-color:var(--gold);border-style:solid;background:#FFFBF2}
+.card.sel .tick{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.statement{margin-top:28px;background:var(--navy);color:var(--cream);border-radius:18px;padding:24px 26px;font-size:clamp(17px,2.1vw,22px);line-height:1.4}
+.statement b{color:var(--gold)}
+.picked{margin-top:14px;font-size:15px;color:var(--muted);min-height:22px}
+.picked b{color:var(--deep)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--navy2);border-radius:20px;padding:28px 26px}
+.step .num{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:25px;color:var(--cream);margin:10px 0 8px}
+.step p{font-size:16px;color:var(--soft)}
+.step.hero2{background:var(--gold)}
+.step.hero2 .num,.step.hero2 h3{color:var(--navy)}
+.step.hero2 p{color:var(--ink)}
+.not{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;color:var(--soft)}
+.not span{border:1px dashed #3A5273;border-radius:999px;padding:6px 14px;text-decoration:line-through;text-decoration-color:var(--copper)}
+
+/* tour */
+.tour{display:grid;grid-template-columns:1fr;gap:28px;margin-top:36px;align-items:start}
+@media(min-width:900px){.tour{grid-template-columns:300px 1fr;gap:48px}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media(min-width:900px){.tabs{flex-direction:column;overflow:visible}}
+.tab{flex:0 0 auto;text-align:left;background:var(--white);border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-size:15px;transition:all .2s}
+.tab b{display:block;font-size:16px}
+.tab small{display:none;color:var(--muted);font-size:13px;margin-top:3px}
+@media(min-width:900px){.tab small{display:block}}
+.tab.on{border-color:var(--gold);background:#FFFBF2;box-shadow:0 6px 16px rgba(245,166,35,.15)}
+.stage{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:700px){.stage{grid-template-columns:minmax(0,330px) 1fr}}
+.phone{width:100%;max-width:330px;margin:0 auto;background:var(--navy);border-radius:36px;padding:12px;box-shadow:0 24px 60px rgba(13,31,51,.25)}
+.screen{background:#F3F0E9;border-radius:26px;overflow:hidden;min-height:540px;position:relative}
+.sbar{background:var(--navy);color:var(--cream);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.sbar .logo{font-size:15px}
+.cpill{background:var(--gold);color:var(--navy);font-weight:700;border-radius:999px;padding:4px 10px;font-size:12px}
+.sbody{padding:14px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m-h{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;margin:4px 0 10px}
+.m-card{background:var(--white);border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--line);font-size:13px}
+.m-card.featured{border:2px solid var(--gold)}
+.m-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep)}
+.m-earn{font-size:11px;font-weight:700;color:var(--green);background:#E6F4EC;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.m-btn{display:block;width:100%;margin-top:10px;background:var(--navy);color:var(--cream);border:0;border-radius:10px;padding:9px;font-size:13px;font-weight:700}
+.m-big{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1}
+.m-muted{color:var(--muted);font-size:12px}
+.m-bar{height:8px;background:#E7E1D4;border-radius:6px;overflow:hidden;margin-top:8px}
+.m-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--gold));border-radius:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px}
+.tile b{display:block;font-size:13px;margin-bottom:2px}
+.tile.empty{border-style:dashed;color:var(--muted);text-align:center;display:grid;place-items:center}
+.spark{width:100%;height:70px;display:block;margin-top:6px}
+.explain h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.explain p{font-size:17px;color:var(--muted);margin-top:12px;max-width:44ch}
+.explain ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.explain li{display:flex;gap:10px;font-size:16px}
+.explain li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:8px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr;gap:20px;margin-top:36px}
+@media(min-width:900px){.calc{grid-template-columns:1fr 1.25fr;gap:28px}}
+.ccard{background:var(--navy2);border-radius:22px;padding:26px}
+.field{margin-bottom:26px}
+.field:last-child{margin-bottom:0}
+.flabel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:var(--soft);margin-bottom:10px}
+.fval{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;color:var(--cream)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;background:#2C4668;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#8FA0B5;margin-top:6px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--navy);border:1px solid #2C4668;border-radius:14px;padding:14px 16px;font-size:15px;color:var(--cream)}
+.toggle small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.sw{position:relative;flex:0 0 48px;height:28px;border-radius:999px;background:#3A5273;border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--cream);transition:left .2s}
+.sw[aria-checked=true]{background:var(--gold)}
+.sw[aria-checked=true]::after{left:23px}
+.result{background:var(--cream);color:var(--ink);border-radius:22px;padding:26px}
+.rhead{font-size:15px;color:var(--muted)}
+.rbig{font-family:'Playfair Display',Georgia,serif;font-size:clamp(46px,8vw,72px);font-weight:700;color:var(--deep);line-height:1;margin-top:6px}
+.rsub{font-size:16px;margin-top:10px}
+.rsub b{color:var(--navy)}
+.chart{width:100%;height:auto;display:block;margin-top:18px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.6vw,24px);color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.fine{font-size:12px;color:#8FA0B5;margin-top:22px;max-width:90ch;line-height:1.5}
+.light .fine{color:var(--muted)}
+
+/* uses */
+.uses{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}
+@media(min-width:800px){.uses{grid-template-columns:repeat(4,1fr)}}
+.use{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;font-weight:700;font-size:17px}
+.use svg{width:30px;height:30px;color:var(--deep)}
+
+/* close */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{border:2px solid var(--gold);background:var(--navy2);color:var(--cream);border-radius:999px;padding:11px 20px;font-weight:700;font-size:clamp(15px,2vw,19px)}
+footer{background:var(--navy);color:#8FA0B5;font-size:12px;padding:28px 0 40px;border-top:1px solid #22385A;line-height:1.55}
+footer p{max-width:95ch;margin-bottom:8px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){section{padding:64px 0;min-height:auto}.hero{min-height:100vh}.ccard,.result{padding:20px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <p class="logo">Asset<span>Align</span></p>
+    <nav class="dots" aria-label="Sections">
+      <a href="#welcome" aria-label="Welcome"></a><a href="#common" aria-label="The big picture"></a><a href="#decisions" aria-label="Your decisions"></a><a href="#how" aria-label="How it works"></a><a href="#tour" aria-label="Platform tour"></a><a href="#calc" aria-label="Calculator"></a><a href="#start" aria-label="Get started"></a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<!-- 1. WELCOME -->
+<section class="hero dark" id="welcome">
+  <div class="wrap">
+    <p class="avail reveal"><i>✓</i><span id="availText">Now available to you through your workplace</span></p>
+    <p class="eyebrow reveal">Your financial decision engine</p>
+    <h1 class="reveal">Get rewarded for the financial decisions you already make.</h1>
+    <p class="lede reveal">Insurance, your mortgage, your plan, your family’s future. Make those decisions in one place, get rewarded for them, and watch your rewards grow, because they’re invested.</p>
+    <p class="tagline reveal">Same decisions. Better outcomes. Rewards that compound.</p>
+    <div class="next reveal">
+      <a class="btn btn-gold" href="#common">Show me how it works →</a>
+    </div>
+    <div class="chips reveal"><span class="chip">No cost to you</span><span class="chip">Voluntary</span><span class="chip">About 2 minutes to start</span></div>
+  </div>
+</section>
+
+<!-- 2. THE ONE THING IN COMMON -->
+<section class="darker" id="common">
+  <div class="wrap venn-grid">
+    <div class="venn reveal">
+      <svg viewBox="0 0 760 760" role="img" aria-label="Six overlapping circles for mortgages, car insurance, home insurance, life insurance, investing and wealth management, all overlapping in the middle at You.">
+        <circle cx="380" cy="230" r="200" fill="#F5A623" fill-opacity=".3" stroke="#F5A623" stroke-width="3"/>
+        <circle cx="510" cy="305" r="200" fill="#4FB3BF" fill-opacity=".28" stroke="#4FB3BF" stroke-width="3"/>
+        <circle cx="510" cy="455" r="200" fill="#7FA7E0" fill-opacity=".28" stroke="#7FA7E0" stroke-width="3"/>
+        <circle cx="380" cy="530" r="200" fill="#D97A8A" fill-opacity=".28" stroke="#D97A8A" stroke-width="3"/>
+        <circle cx="250" cy="455" r="200" fill="#8BC48A" fill-opacity=".28" stroke="#8BC48A" stroke-width="3"/>
+        <circle cx="250" cy="305" r="200" fill="#C9843A" fill-opacity=".3" stroke="#C9843A" stroke-width="3"/>
+        <circle cx="380" cy="380" r="100" fill="#F8F5EF" stroke="#F5A623" stroke-width="6"/>
+        <g text-anchor="middle">
+          <text x="380" y="110" font-size="38" font-weight="700">Mortgages</text><text x="380" y="150" font-size="32">$2.1T a year</text>
+          <text x="605" y="235" font-size="38" font-weight="700">Car insurance</text><text x="605" y="275" font-size="32">$359B a year</text>
+          <text x="605" y="500" font-size="38" font-weight="700">Home insurance</text><text x="605" y="540" font-size="32">$170B a year</text>
+          <text x="380" y="630" font-size="38" font-weight="700">Life insurance</text><text x="380" y="670" font-size="32">$200B+ a year</text>
+          <text x="155" y="500" font-size="38" font-weight="700">Investing</text><text x="155" y="540" font-size="32">$49.1T saved</text>
+          <text x="155" y="235" font-size="38" font-weight="700">Wealth mgmt</text><text x="155" y="275" font-size="32">$36.6T managed</text>
+          <text x="380" y="400" font-size="58" font-weight="700" style="font-family:'Playfair Display',Georgia,serif;fill:#0D1F33">You</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow reveal">The big picture</p>
+      <h2 class="reveal">What’s the one thing they all have in common?</h2>
+      <p class="you reveal">You.</p>
+      <p class="body reveal">These industries earn from your decisions for your whole life. With AssetAlign, you finally share in the value you create, and it grows over time.</p>
+      <p class="body gold reveal">We’re not one of these circles. We use the size of our member base to bring vetted partners and advisors to you.</p>
+      <div class="next reveal"><a class="btn btn-gold" href="#decisions">Next: your decisions →</a></div>
+      <p class="src">US figures. Sources: MBA (2025 mortgage originations); S&amp;P Global (2024 auto, home and life premiums); ICI (retirement assets, end of 2025); Cerulli (retail client assets, 2025).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DECISIONS -->
+<section class="light" id="decisions">
+  <div class="wrap">
+    <p class="eyebrow">Your decisions</p>
+    <h2 class="reveal">The decisions you already make, and the ones you should</h2>
+    <p class="body reveal">Tap the ones that apply to you.</p>
+
+    <p class="glabel">Already doing <small>You’re making these decisions now</small></p>
+    <div class="cards" id="already">
+      <button class="card" type="button" data-d="Mortgage"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h3>Mortgage</h3><p>Buying, refinancing or checking your rate</p></button>
+      <button class="card" type="button" data-d="Car insurance"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><h3>Car insurance</h3><p>Renewing, or requoting to see if you’re overpaying</p></button>
+      <button class="card" type="button" data-d="Home insurance"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><h3>Home insurance</h3><p>Watching your rate every renewal</p></button>
+      <button class="card" type="button" data-d="Life insurance"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg><h3>Life insurance</h3><p>Making sure your family is covered</p></button>
+    </div>
+
+    <p class="glabel">Should be doing <small>Most people put these off</small></p>
+    <div class="cards" id="should">
+      <button class="card should" type="button" data-d="Disability insurance"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Disability insurance</h3><p>Protecting the paycheck everything else depends on</p></button>
+      <button class="card should" type="button" data-d="Tax prep"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3>Tax prep</h3><p>Getting it right, not just getting it done</p></button>
+      <button class="card should" type="button" data-d="Financial planning"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Financial planning</h3><p>A real plan, with a vetted advisor if you want one</p></button>
+      <button class="card should" type="button" data-d="Estate planning"><span class="tick">✓</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h3>Estate planning</h3><p>A will, beneficiaries and the basics in place</p></button>
+    </div>
+    <p class="picked" id="picked" aria-live="polite"></p>
+
+    <p class="statement reveal">Today you make these decisions on your own and get nothing back. <b>Make them through AssetAlign and every one earns Align Credits.</b></p>
+    <div class="next"><a class="btn btn-gold" href="#how" style="color:var(--navy)">Next: how it works →</a></div>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section class="dark" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="reveal">Decide. Earn. Grow.</h2>
+    <p class="body reveal">AssetAlign is the place you make these decisions. We bring together vetted partners and advisors, then reward you for choosing well.</p>
+    <div class="steps">
+      <div class="step reveal"><p class="num">1</p><h3>Decide</h3><p>Requote your car insurance, check your mortgage rate, update your beneficiaries, build a plan. The choices you’d make anyway, now in one place.</p></div>
+      <div class="step reveal"><p class="num">2</p><h3>Earn</h3><p>Each decision earns Align Credits. Ongoing relationships, like working with an advisor, earn credits every year.</p></div>
+      <div class="step hero2 reveal"><p class="num">3</p><h3>Grow</h3><p>Your credits are invested, so they compound over time. The earlier you start, the more they grow.</p></div>
+    </div>
+    <div class="not reveal">We’re not:<span>an insurer</span><span>a lender</span><span>a sales team</span></div>
+    <div class="next"><a class="btn btn-gold" href="#tour">Next: take the tour →</a></div>
+  </div>
+</section>
+
+<!-- 5. TOUR -->
+<section class="light" id="tour">
+  <div class="wrap">
+    <p class="eyebrow">Take the tour</p>
+    <h2 class="reveal">A look inside the platform</h2>
+    <div class="tour">
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" data-t="0"><b>1 · Your dashboard</b><small>Your next decision, front and center</small></button>
+        <button class="tab" role="tab" data-t="1"><b>2 · Marketplace</b><small>Vetted partners for every decision</small></button>
+        <button class="tab" role="tab" data-t="2"><b>3 · Align Credits</b><small>Earned, invested, growing</small></button>
+        <button class="tab" role="tab" data-t="3"><b>4 · My Financial Life</b><small>Everything in one view</small></button>
+        <button class="tab" role="tab" data-t="4"><b>5 · Your advisor</b><small>Available when you want one</small></button>
+      </div>
+      <div class="stage">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="sbar"><span class="logo">Asset<span>Align</span></span><span class="cpill" id="phoneCredits">125 credits</span></div>
+            <div class="sbody">
+              <!-- dashboard -->
+              <div class="panel on" data-p="0">
+                <p class="m-muted">Good morning, Jordan</p>
+                <p class="m-h">Your next decision</p>
+                <div class="m-card featured">
+                  <div class="m-row"><span class="m-tag">Car insurance</span><span class="m-earn">+10 credits</span></div>
+                  <p style="margin-top:6px;font-weight:700;font-size:14px">Your policy renews in 23 days</p>
+                  <p class="m-muted" style="margin-top:3px">Requote in about 2 minutes and see if you’re overpaying.</p>
+                  <button class="m-btn" type="button" tabindex="-1">Requote now</button>
+                </div>
+                <div class="m-card">
+                  <div class="m-row"><span class="m-tag">Estate</span><span class="m-earn">+10 credits</span></div>
+                  <p style="margin-top:6px;font-weight:700">Check your beneficiaries</p>
+                </div>
+                <div class="m-card">
+                  <div class="m-row"><span class="m-tag">Mortgage</span><span class="m-earn">+10 credits</span></div>
+                  <p style="margin-top:6px;font-weight:700">Compare your rate to today’s</p>
+                </div>
+                <div class="m-card">
+                  <p class="m-muted">Decisions made this year</p>
+                  <div class="m-row" style="margin-top:4px"><b style="font-size:15px">3 of 8</b><span class="m-muted">38%</span></div>
+                  <div class="m-bar"><i style="width:38%"></i></div>
+                </div>
+              </div>
+              <!-- marketplace -->
+              <div class="panel" data-p="1">
+                <p class="m-h">Marketplace</p>
+                <p class="m-muted" style="margin-bottom:10px">Overall picks for each decision</p>
+                <div class="m-card"><div class="m-row"><div><span class="m-tag">Car insurance</span><p style="font-weight:700;margin-top:2px">Compare 100+ carriers</p></div><span class="m-earn">Earn</span></div></div>
+                <div class="m-card"><div class="m-row"><div><span class="m-tag">Mortgage</span><p style="font-weight:700;margin-top:2px">Vetted loan officers</p></div><span class="m-earn">Earn</span></div></div>
+                <div class="m-card"><div class="m-row"><div><span class="m-tag">Estate</span><p style="font-weight:700;margin-top:2px">Will &amp; trust package</p></div><span class="m-earn">Use credits</span></div></div>
+                <div class="m-card"><div class="m-row"><div><span class="m-tag">Life insurance</span><p style="font-weight:700;margin-top:2px">Term life quotes</p></div><span class="m-earn">Earn</span></div></div>
+                <div class="m-card"><div class="m-row"><div><span class="m-tag">Planning</span><p style="font-weight:700;margin-top:2px">Vetted advisors near you</p></div><span class="m-earn">Earn yearly</span></div></div>
+              </div>
+              <!-- credits -->
+              <div class="panel" data-p="2">
+                <p class="m-h">Align Credits</p>
+                <div class="m-card featured">
+                  <p class="m-muted">Your balance</p>
+                  <p class="m-big">$1,240</p>
+                  <p class="m-muted" style="margin-top:4px">1 credit = $1 · invested and growing</p>
+                  <svg class="spark" viewBox="0 0 280 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A623" stop-opacity=".35"/><stop offset="1" stop-color="#F5A623" stop-opacity="0"/></linearGradient></defs><path d="M0 66 C60 62 100 56 140 46 S220 22 280 4 L280 70 L0 70Z" fill="url(#sg)"/><path d="M0 66 C60 62 100 56 140 46 S220 22 280 4" fill="none" stroke="#C9843A" stroke-width="3"/></svg>
+                </div>
+                <div class="m-card"><div class="m-row"><span>Requoted car insurance</span><b style="color:var(--green)">+10</b></div></div>
+                <div class="m-card"><div class="m-row"><span>Advisor relationship (yearly)</span><b style="color:var(--green)">+938</b></div></div>
+                <div class="m-card"><div class="m-row"><span>Market growth this year</span><b style="color:var(--green)">+87</b></div></div>
+              </div>
+              <!-- my financial life -->
+              <div class="panel" data-p="3">
+                <p class="m-h">My Financial Life</p>
+                <p class="m-muted" style="margin-bottom:10px">Where everything lives. No logins shared.</p>
+                <div class="tiles">
+                  <div class="tile"><b>My Bank</b>Checking &amp; savings</div>
+                  <div class="tile"><b>My 401(k)</b>Through work</div>
+                  <div class="tile"><b>My Mortgage</b>Rate checked ✓</div>
+                  <div class="tile"><b>My Car Insurance</b>Renews Jan 2</div>
+                  <div class="tile"><b>My Life Insurance</b>Term · 20 yr</div>
+                  <div class="tile empty">+ Add</div>
+                </div>
+                <div class="m-card" style="margin-top:10px"><p style="font-weight:700">Your Vault</p><p class="m-muted">Will, policies and key documents, stored securely.</p></div>
+              </div>
+              <!-- advisor -->
+              <div class="panel" data-p="4">
+                <p class="m-h">Your advisor</p>
+                <div class="m-card featured">
+                  <div class="m-row"><span class="m-tag">Matched for you</span><span class="m-earn">Earns yearly</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1E3A57,#C9843A)"></div><div><b>Vetted, independent advisor</b><p class="m-muted">CFP® · fiduciary · clean record</p></div></div>
+                  <button class="m-btn" type="button" tabindex="-1">Book a free intro call</button>
+                </div>
+                <div class="m-card"><p style="font-weight:700">Not ready yet?</p><p class="m-muted">Skip it. Every other decision and reward still works.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="explain" aria-live="polite">
+          <div class="panel on" data-p="0"><h3>Your dashboard shows the next decision worth making</h3><p>No hunting around. AssetAlign puts the decision that matters most right now in front of you, and tells you what it earns.</p><ul><li>Renewal reminders before your rate goes up</li><li>One tap to requote or compare</li><li>See which decisions you’ve already handled</li></ul></div>
+          <div class="panel" data-p="1"><h3>The Marketplace brings vetted partners to you</h3><p>We use the size of our member base to bring the right partners for each decision, so you’re not starting from a search bar.</p><ul><li>An overall pick for every category</li><li>Partners are vetted before they’re listed</li><li>You get rewarded for shopping, not for buying</li></ul></div>
+          <div class="panel" data-p="2"><h3>Align Credits are invested, so they compound</h3><p>Most rewards sit still. Yours go into the market and grow over time, the same way your retirement savings do.</p><ul><li>Available the moment you earn them</li><li>Use them on your mortgage, insurance or a down payment</li><li>The earlier you start, the more they grow</li></ul></div>
+          <div class="panel" data-p="3"><h3>My Financial Life keeps it all in one view</h3><p>Note where your accounts and policies live, and keep key documents in your Vault. We never ask for your logins.</p><ul><li>Bank, 401(k), mortgage and insurance in one list</li><li>Know what renews and when</li><li>Will and documents stored securely</li></ul></div>
+          <div class="panel" data-p="4"><h3>An advisor, available when you want one</h3><p>Financial planning is one of your decisions, not a requirement. If you choose to work with a vetted, independent advisor, that relationship earns credits every year.</p><ul><li>Vetted for credentials and a clean record</li><li>A free intro call, no obligation</li><li>Skip it anytime, and keep using everything else</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="next"><a class="btn btn-gold" href="#calc" style="color:var(--navy)">Next: see what it adds up to →</a></div>
+  </div>
+</section>
+
+<!-- 6. CALCULATOR -->
+<section class="dark" id="calc">
+  <div class="wrap">
+    <p class="eyebrow">The rewards calculator</p>
+    <h2 class="reveal">What your decisions could add up to</h2>
+    <p class="body reveal">When you work with an advisor through AssetAlign, you earn credits every year based on the assets you invest with them. Those credits are invested too, so they compound.</p>
+    <div class="calc">
+      <div class="ccard">
+        <div class="field">
+          <div class="flabel"><span>Invested with an advisor</span><span class="fval" id="vAum">$250,000</span></div>
+          <input type="range" id="aum" min="0" max="1000" step="1" value="500" aria-label="Amount invested with an advisor">
+          <div class="ticks"><span>$25K</span><span>$250K</span><span>$2.5M</span></div>
+        </div>
+        <div class="field">
+          <div class="flabel"><span>Adding each year</span><span class="fval" id="vAdd">$6,000</span></div>
+          <input type="range" id="add" min="0" max="30000" step="500" value="6000" aria-label="Amount added each year">
+          <div class="ticks"><span>$0</span><span>$15K</span><span>$30K</span></div>
+        </div>
+        <div class="field">
+          <div class="flabel"><span>Years</span><span class="fval" id="vYrs">25</span></div>
+          <input type="range" id="yrs" min="5" max="40" step="1" value="25" aria-label="Number of years">
+          <div class="ticks"><span>5</span><span>25</span><span>40</span></div>
+        </div>
+        <div class="field">
+          <div class="toggle"><div>Include everyday decisions<small>Requotes, rate checks, beneficiary reviews: about 100 credits a year</small></div><button class="sw" id="act" role="switch" aria-checked="true" aria-label="Include everyday decision credits"></button></div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="rhead">Your Align Credits after <b id="rYrs">25</b> years</p>
+        <p class="rbig" id="rTotal">$0</p>
+        <p class="rsub" id="rSub"></p>
+        <svg class="chart" id="chart" viewBox="0 0 600 240" role="img" aria-label="Growth of Align Credits over time"></svg>
+        <div class="legend"><span><i style="background:#C9843A"></i>Credits, invested</span><span><i style="background:#BFC9D6"></i>Credits if they sat in cash</span></div>
+        <div class="stats">
+          <div class="stat"><b id="sEarned">$0</b><span>Credits earned</span></div>
+          <div class="stat"><b id="sGrowth">$0</b><span>Added by growth</span></div>
+          <div class="stat"><b id="sYear">$0</b><span>Earned in final year</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Hypothetical illustration only, not a guarantee or a projection of any specific investment. Assumes the amount invested with your advisor grows 7% a year, Align Credits are invested and grow 8% a year, and relationship credits are earned each year as a share of the assets you have with an advisor in the Align Network. Everyday-decision credits assume about 100 credits a year. 1 credit = $1. Actual credit amounts depend on your relationships and activity, and actual investment results will vary and may lose value. Working with an advisor is optional.</p>
+    <div class="next"><a class="btn btn-gold" href="#start">Next: get started →</a></div>
+  </div>
+</section>
+
+<!-- 7. USES + START -->
+<section class="light" id="uses" style="min-height:auto">
+  <div class="wrap">
+    <p class="eyebrow">Put them to work</p>
+    <h2 class="reveal">What could you use your credits for?</h2>
+    <div class="uses">
+      <div class="use reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Paying down your mortgage</div>
+      <div class="use reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg>Insurance premiums</div>
+      <div class="use reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2M15 7l2 2"/></svg>A down payment</div>
+      <div class="use reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Your will and estate plan</div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="start">
+  <div class="wrap">
+    <p class="eyebrow">For you</p>
+    <h2 class="reveal" id="startHead">AssetAlign is now available to you through your workplace</h2>
+    <div class="pills reveal"><span class="pill">No cost to you</span><span class="pill">Same decisions</span><span class="pill">Rewards that compound</span></div>
+    <p class="lede reveal">Make the choices you’d make anyway. Make them here, and they pay you back for decades.</p>
+    <div class="next reveal">
+      <a class="btn btn-gold" id="startBtn" href="https://assetalign.github.io/assetalign-onboarding/">Get started in 2 minutes →</a>
+      <a class="btn btn-ghost" href="#welcome">Back to the top</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>AssetAlign is a voluntary program now available to you. It is offered and administered by AssetAlign, not your employer, and participation is your choice. ABTW Corporation, doing business as AssetAlign, is registered as an investment adviser with the Commonwealth of Massachusetts. Registration does not imply a certain level of skill or training.</p>
+    <p>Align Credits are rewarded for completing actions such as requoting or reviewing, not for purchasing any product. Partners and advisors are independent. Projections are hypothetical and for illustration only; actual results will vary.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // --- personalization: ?co=Company Name
+  var qs=new URLSearchParams(location.search);
+  var co=(qs.get('co')||'').trim().slice(0,60);
+  if(co){
+    document.getElementById('availText').textContent='Now available to '+co+' team members';
+    document.getElementById('startHead').textContent='AssetAlign is now available to you at '+co;
+  }
+  var ref=qs.get('ref');
+  if(ref){var b=document.getElementById('startBtn');b.href=b.href+'?ref='+encodeURIComponent(ref);}
+
+  // --- reveal
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.1});els.forEach(function(e){io.observe(e)});}
+
+  // --- progress + dots
+  var dots=[].slice.call(document.querySelectorAll('.dots a'));
+  var ids=dots.map(function(d){return d.getAttribute('href').slice(1)});
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+    var cur=0;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=i;});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // --- decision picker
+  var picked=document.getElementById('picked');
+  var cards=[].slice.call(document.querySelectorAll('#decisions .card'));
+  cards.forEach(function(c){
+    c.setAttribute('aria-pressed','false');
+    c.addEventListener('click',function(){
+      var on=!c.classList.contains('sel');c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on);
+      var n=cards.filter(function(x){return x.classList.contains('sel')}).length;
+      picked.innerHTML=n?'<b>'+n+' decision'+(n>1?'s':'')+'</b> you could be earning credits on.':'';
+    });
+  });
+
+  // --- tour tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var credits=['125 credits','125 credits','1,240 credits','1,240 credits','1,240 credits'];
+  function show(i){
+    tabs.forEach(function(t,j){t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-p')===i)});
+    document.getElementById('phoneCredits').textContent=credits[i];
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.getAttribute('data-t'))})});
+
+  // --- calculator
+  var REL=0.0009375, G=0.07, CR=0.08, ACT=100;
+  var aum=document.getElementById('aum'),add=document.getElementById('add'),yrs=document.getElementById('yrs'),act=document.getElementById('act');
+  function aumVal(){var v=+aum.value/1000;var x=25000*Math.pow(100,v);return x>=1e6?Math.round(x/50000)*50000:x>=100000?Math.round(x/10000)*10000:Math.round(x/1000)*1000;}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function short(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);}
+  function calc(){
+    var A=aumVal(),C=+add.value,N=+yrs.value,useAct=act.getAttribute('aria-checked')==='true';
+    var a=A,bal=0,earned=0,last=0,series=[0],cash=[0];
+    for(var y=1;y<=N;y++){
+      a=a*(1+G)+C;
+      var e=a*REL+(useAct?ACT:0);
+      bal=bal*(1+CR)+e;earned+=e;last=e;
+      series.push(bal);cash.push(earned);
+    }
+    document.getElementById('vAum').textContent=money(A);
+    document.getElementById('vAdd').textContent=money(C);
+    document.getElementById('vYrs').textContent=N;
+    document.getElementById('rYrs').textContent=N;
+    document.getElementById('rTotal').textContent=money(bal);
+    document.getElementById('rSub').innerHTML='That’s <b>'+money(bal-earned)+'</b> more than if your credits had just sat in cash.';
+    document.getElementById('sEarned').textContent=money(earned);
+    document.getElementById('sGrowth').textContent=money(bal-earned);
+    document.getElementById('sYear').textContent=money(last);
+    draw(series,cash,N);
+  }
+  function draw(s,c,N){
+    var W=600,H=240,L=52,R=12,T=14,B=30,max=Math.max.apply(null,s)||1;
+    var mag=Math.pow(10,Math.floor(Math.log10(max)));var step=[1,2,2.5,5,10].map(function(k){return k*mag}).find(function(st){return max/st<=4})||mag*10;
+    var top=Math.ceil(max/step)*step;
+    function X(i){return L+(W-L-R)*i/N}function Y(v){return T+(H-T-B)*(1-v/top)}
+    function path(arr){return arr.map(function(v,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join(' ')}
+    var g='';
+    for(var v=0;v<=top+1e-6;v+=step){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3DCCF" stroke-width="1"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#4A5568" font-family="DM Sans,Arial">'+short(v)+'</text>';}
+    var xt=N<=10?[0,Math.round(N/2),N]:[0,Math.round(N/4),Math.round(N/2),Math.round(3*N/4),N];
+    xt.forEach(function(i){g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#4A5568" font-family="DM Sans,Arial">Yr '+i+'</text>';});
+    var area=path(s)+' L'+X(N)+' '+Y(0)+' L'+X(0)+' '+Y(0)+'Z';
+    g+='<defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5A623" stop-opacity=".35"/><stop offset="1" stop-color="#F5A623" stop-opacity="0"/></linearGradient></defs>';
+    g+='<path d="'+area+'" fill="url(#cg)"/>';
+    g+='<path d="'+path(c)+'" fill="none" stroke="#BFC9D6" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    g+='<path d="'+path(s)+'" fill="none" stroke="#C9843A" stroke-width="3.5" stroke-linejoin="round"/>';
+    g+='<circle cx="'+X(N)+'" cy="'+Y(s[N])+'" r="6" fill="#F5A623" stroke="#0D1F33" stroke-width="2"/>';
+    document.getElementById('chart').innerHTML=g;
+  }
+  [aum,add,yrs].forEach(function(el){el.addEventListener('input',calc)});
+  act.addEventListener('click',function(){act.setAttribute('aria-checked',act.getAttribute('aria-checked')==='true'?'false':'true');calc();});
+  calc();
+})();
+</script>
+</body>
+</html>
