@@ -561,7 +561,9 @@ footer p{max-width:95ch;margin-bottom:8px}
     draw(series,cash,N);
   }
   function draw(s,c,N){
-    var W=600,H=240,L=52,R=12,T=14,B=30,max=Math.max.apply(null,s)||1;
+    var svg=document.getElementById('chart');
+    var W=Math.round(Math.max(300,Math.min(600,svg.clientWidth||600))),H=W<450?220:240,L=48,R=12,T=14,B=30,max=Math.max.apply(null,s)||1;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
     var mag=Math.pow(10,Math.floor(Math.log10(max)));var step=[1,2,2.5,5,10].map(function(k){return k*mag}).find(function(st){return max/st<=4})||mag*10;
     var top=Math.ceil(max/step)*step;
     function X(i){return L+(W-L-R)*i/N}function Y(v){return T+(H-T-B)*(1-v/top)}
@@ -582,6 +584,7 @@ footer p{max-width:95ch;margin-bottom:8px}
   }
   [aum,add,yrs].forEach(function(el){el.addEventListener('input',calc)});
   act.addEventListener('click',function(){act.setAttribute('aria-checked',act.getAttribute('aria-checked')==='true'?'false':'true');calc();});
+  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(calc,150)});
   calc();
 })();
 </script>
